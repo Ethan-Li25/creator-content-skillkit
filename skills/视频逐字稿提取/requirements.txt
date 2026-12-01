@@ -1,0 +1,22 @@
+# 视频链接 → 逐字稿 —— 核心依赖（下载 + ASR）
+# T0 档（link_router.py / fetch_meta.py / env_check.py）不需要任何第三方库。
+#
+# 装进技能自带 venv：
+#   python scripts/bootstrap.py
+#   python scripts/bootstrap.py --with-node    # 抖音/视频号浏览器路线需要
+
+# 自带完整 h264/aac 解码器的 ffmpeg（抽音轨、时长探测都靠它）
+imageio-ffmpeg>=0.4.9
+
+# 口播语音转文字，首次运行会自动下载模型（small 约 500MB）
+faster-whisper>=1.0.0
+
+# 必须钉住 <16：av 16+ 去掉了 metadata_errors 参数，
+# faster-whisper 1.2.x 调用 av.open(metadata_errors=...) 会直接 TypeError
+av>=10,<16
+
+# B站 / YouTube / TikTok / 快手 等通用下载 + 字幕轨
+yt-dlp>=2024.10.0
+
+# ASR 输出的繁→简后处理（whisper 对中文倾向繁体，initial_prompt 压不全）
+zhconv>=1.4
